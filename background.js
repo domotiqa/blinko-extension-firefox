@@ -1,6 +1,7 @@
 import { sendSelection } from './blinko.js';
 
-const MENU_ID = 'send-to-blinko';
+const MENU_EDIT = 'send-to-blinko-edit';
+const MENU_QUICK = 'send-to-blinko-quick';
 const ICON = 'icons/icon128.png';
 
 // Affiche une notification système.
@@ -17,13 +18,18 @@ async function notify(title, message) {
     }
 }
 
-// Crée (ou recrée) l'entrée du menu contextuel. Idempotent.
+// Crée (ou recrée) les entrées du menu contextuel. Idempotent.
 async function setupMenu() {
     try {
         await browser.contextMenus.removeAll();
         browser.contextMenus.create({
-            id: MENU_ID,
-            title: 'Envoyer à Blinko',
+            id: MENU_EDIT,
+            title: 'Envoyer à Blinko…',
+            contexts: ['selection']
+        });
+        browser.contextMenus.create({
+            id: MENU_QUICK,
+            title: 'Envoi rapide à Blinko',
             contexts: ['selection']
         });
     } catch (error) {
@@ -31,12 +37,31 @@ async function setupMenu() {
     }
 }
 
+// Ouvre la fenêtre d'édition, pré-remplie avec la sélection et la page.
+async function openEditor(selection, tab) {
+    await browser.storage.local.set({
+        editorPayload: {
+            selection: selection || '',
+            url: (tab && tab.url) || '',
+            title: (tab && tab.title) || '',
+            ts: Date.now()
+        }
+    });
+
+    await browser.windows.create({
+        url: browser.runtime.getURL('popup.html'),
+        type: 'popup',
+        width: 360,
+        height: 650
+    });
+}
+
 setupMenu();
 browser.runtime.onInstalled.addListener(setupMenu);
 
 // Clic sur le menu contextuel.
 browser.contextMenus.onClicked.addListener(async (info, tab) => {
-    if (info.menuItemId !== MENU_ID) {
+    if (info.menuItemId !== MENU_EDIT && info.menuItemId !== MENU_QUICK) {
         return;
     }
 
@@ -45,6 +70,13 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
         return;
     }
 
+    // Ouverture de l'éditeur (titre/contenu/tags avant envoi).
+    if (info.menuItemId === MENU_EDIT) {
+        await openEditor(text, tab);
+        return;
+    }
+
+    // Envoi direct, sans titre.
     const result = await sendSelection(text, {
         url: tab && tab.url,
         title: tab && tab.title

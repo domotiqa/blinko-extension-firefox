@@ -2,7 +2,7 @@ import { sendNote, getSettings, normalizeTags } from './blinko.js';
 
 const $ = (id) => document.getElementById(id);
 
-let currentTab = null;
+let ctx = { title: '', url: '', content: '' };
 let statusTimer = null;
 
 function setStatus(message, type = '') {
@@ -71,17 +71,40 @@ async function getCurrentSelection(tabId) {
     }
 }
 
+// Détermine le contexte : ouverture depuis le menu contextuel (payload)
+// ou depuis l'icône de la barre d'outils (onglet actif).
+async function resolveContext() {
+    const { editorPayload } = await browser.storage.local.get('editorPayload');
+
+    if (editorPayload && Date.now() - (editorPayload.ts || 0) < 60000) {
+        await browser.storage.local.remove('editorPayload');
+        return {
+            title: editorPayload.title || '',
+            url: editorPayload.url || '',
+            content: editorPayload.selection || ''
+        };
+    }
+
+    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+    const context = {
+        title: (tab && tab.title) || '',
+        url: (tab && tab.url) || '',
+        content: ''
+    };
+    if (tab && tab.id != null) {
+        context.content = await getCurrentSelection(tab.id);
+    }
+    return context;
+}
+
 async function init() {
     const settings = await getSettings();
-    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-    currentTab = tab || null;
+    ctx = await resolveContext();
 
-    $('title').value = (tab && tab.title) || '';
+    $('title').value = ctx.title;
+    $('content').value = ctx.content;
     $('tags').value = normalizeTags(settings.tag || '');
     $('includeUrl').checked = settings.includeUrl !== false;
-
-    const selection = tab && tab.id != null ? await getCurrentSelection(tab.id) : '';
-    $('content').value = selection || '';
 
     renderQuickTags(parseTags(settings.quickTags), parseTags($('tags').value));
 
@@ -105,8 +128,8 @@ async function send() {
         title,
         content,
         tags,
-        url: currentTab && currentTab.url,
-        pageTitle: currentTab && currentTab.title,
+        url: ctx.url,
+        pageTitle: ctx.title,
         includeUrl: $('includeUrl').checked
     });
 

@@ -9,6 +9,25 @@
     --error: #c0392b;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #17181a;
+        --card: #1e1f22;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --border: #3a3d42;
+    }
+
+    .field input[type="text"],
+    .field input[type="password"] {
+        background: #26282c;
+    }
+
+    code {
+        background: #33363b;
+    }
+}
+
 * {
     box-sizing: border-box;
 }
@@ -31,13 +50,33 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+.head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.head .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #111;
+    padding: 6px;
+}
+
+.head .titles {
+    min-width: 0;
+}
+
 h1 {
     margin: 0 0 4px;
     font-size: 22px;
 }
 
 .subtitle {
-    margin: 0 0 20px;
+    margin: 0;
     color: var(--muted);
     font-size: 14px;
 }

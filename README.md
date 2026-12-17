@@ -2,15 +2,15 @@
 
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
 
-Version 0.1.0 — MVP : **sélection de texte → Blinko**.
+Version 0.4.0 — sélection de texte → édition → Blinko.
 
 > L'ancien projet « Chrome » complet (résumé IA, popup, floating ball, Jina Reader…) est conservé tel quel dans le dossier [`exemple/`](exemple/) et servira de base pour la suite.
 
 ## Fonctionnalités
 
-- 🖱️ Clic droit sur un texte sélectionné → **Envoyer à Blinko** (rapide, sans titre).
-- 🪟 Popup (clic sur l'icône) : titre prérempli avec le titre de la page, contenu prérempli avec la sélection, tags modifiables via des puces cliquables.
-- 🔔 Notification de réussite ou d'échec (clic droit).
+- 🖱️ Clic droit sur une sélection → **Envoyer à Blinko…** (ouvre un éditeur) ou **Envoi rapide**.
+- 🪟 Éditeur (fenêtre ou popup de l'icône) : titre prérempli avec le titre de la page, contenu prérempli avec la sélection, tags modifiables via des puces cliquables.
+- 🔔 Notification de réussite ou d'échec (envoi rapide).
 - ⚙️ Page d'options : URL Blinko, clé d'authentification, tag par défaut, tags rapides, lien source.
 - 🔌 Test de connexion depuis les options.
 
@@ -37,18 +37,17 @@ Les réglages sont enregistrés automatiquement à la saisie.
 
 ## Utilisation
 
-### Popup (recommandé)
+### Popup (icône de la barre d'outils)
 
 1. Cliquer sur l'icône **Blinko**.
 2. Le **titre** est prérempli avec le titre de la page, le **contenu** avec la sélection courante.
 3. Modifier le titre/contenu, ajuster les **tags** (champ libre + puces cliquables).
 4. Cliquer sur **Envoyer à Blinko**.
 
-### Clic droit (rapide)
+### Menu contextuel (clic droit sur une sélection)
 
-1. Sélectionner du texte sur une page.
-2. **Clic droit → Envoyer à Blinko**.
-3. Envoyé sans titre (texte brut + lien + tag par défaut), avec une notification de confirmation.
+- **Envoyer à Blinko…** → ouvre une petite fenêtre d'édition pré-remplie (titre = titre de la page, contenu = sélection), pour modifier **titre**, **contenu** et **tags** avant d'envoyer.
+- **Envoi rapide à Blinko** → envoie directement, sans titre (texte brut + lien + tag par défaut), avec une notification de confirmation.
 
 ## Détails techniques
 
