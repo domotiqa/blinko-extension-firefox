@@ -1,2 +1,12 @@
 CLAUDE.md
 exemple/
+node_modules/
+build/
+web-ext-artifacts/
+
+# Secrets / config locale (ne jamais committer)
+.env
+.env.*
+!.env.example
+web-ext-config.mjs
+web-ext-config.js

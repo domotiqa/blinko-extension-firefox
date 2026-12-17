@@ -23,6 +23,28 @@ export function normalizeBlinkoApiBaseUrl(inputUrl) {
     return `${trimmed}/api/v1`;
 }
 
+// Transforme une URL de serveur en motif d'hôte ("https://exemple.com/*").
+export function getOriginPattern(inputUrl) {
+    try {
+        return new URL((inputUrl || '').trim()).origin + '/*';
+    } catch (_) {
+        return '';
+    }
+}
+
+// Indique si l'extension est autorisée à joindre ce serveur.
+export async function hasHostPermission(inputUrl) {
+    const pattern = getOriginPattern(inputUrl);
+    if (!pattern) {
+        return false;
+    }
+    try {
+        return await browser.permissions.contains({ origins: [pattern] });
+    } catch (_) {
+        return false;
+    }
+}
+
 // Récupère les réglages enregistrés.
 export async function getSettings() {
     const { settings } = await browser.storage.sync.get('settings');
@@ -83,6 +105,13 @@ export async function sendNote(note = {}) {
     const built = buildNoteContent(note, settings);
     if (built.error) {
         return { ok: false, error: built.error };
+    }
+
+    if (!(await hasHostPermission(settings.blinkoUrl))) {
+        return {
+            ok: false,
+            error: 'Accès au serveur non autorisé : ouvrez les options et cliquez sur « Autoriser l’accès au serveur ».'
+        };
     }
 
     const base = normalizeBlinkoApiBaseUrl(settings.blinkoUrl);

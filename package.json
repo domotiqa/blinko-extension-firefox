@@ -1,0 +1,16 @@
+{
+  "name": "blinko-selfhost-firefox",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Extension Firefox pour envoyer des notes vers une instance Blinko auto-hébergée.",
+  "license": "MIT",
+  "author": "domotiqa",
+  "scripts": {
+    "lint": "web-ext lint --source-dir . --ignore-files exemple build web-ext-artifacts",
+    "build": "web-ext build --source-dir . --artifacts-dir web-ext-artifacts --overwrite-dest --ignore-files exemple build",
+    "sign": "web-ext sign --source-dir . --artifacts-dir web-ext-artifacts --channel unlisted --ignore-files exemple build"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}

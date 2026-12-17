@@ -1,0 +1,13 @@
+node_modules
+build
+web-ext-artifacts
+exemple
+package.json
+package-lock.json
+PUBLISHING.md
+README.md
+.gitignore
+.gitattributes
+.web-extignore
+.env
+.env.example

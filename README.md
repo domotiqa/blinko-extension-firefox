@@ -2,7 +2,7 @@
 
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
 
-Version 0.4.0 — sélection de texte → édition → Blinko.
+Version 0.5.0 — sélection de texte → édition → Blinko.
 
 > 🙏 **Inspiré par** l'extension Chrome [**Blinko-Extention**](https://github.com/BryceWG/Blinko-Extention) de [BryceWG](https://github.com/BryceWG). Ce projet Firefox est une **réimplémentation indépendante**, réalisée à partir de zéro.
 >
@@ -17,6 +17,8 @@ Version 0.4.0 — sélection de texte → édition → Blinko.
 - 🔌 Test de connexion depuis les options.
 
 ## Installation (Firefox)
+
+> Nécessite **Firefox 142** ou plus récent.
 
 1. Ouvrir `about:debugging#/runtime/this-firefox`.
 2. Cliquer sur **Charger un module temporaire…**.
@@ -33,7 +35,8 @@ Version 0.4.0 — sélection de texte → édition → Blinko.
    - **Tag par défaut** : utilisé par le clic droit et prérempli dans le popup.
    - **Tags rapides** : liste (séparée par des virgules) affichée en puces cliquables dans le popup.
    - **Ajouter le lien de la page source** : oui/non.
-3. Cliquer sur **Tester la connexion** pour vérifier.
+3. Cliquer sur **Autoriser l'accès** (permission accordée uniquement pour votre domaine Blinko).
+4. Cliquer sur **Tester la connexion** pour vérifier.
 
 Les réglages sont enregistrés automatiquement à la saisie.
 
@@ -56,17 +59,19 @@ Les réglages sont enregistrés automatiquement à la saisie.
 - Manifest V3, `background.scripts` (event page) chargé en **module ES** (`"type": "module"`).
 - API `browser.*` (promesses natives Firefox).
 - Envoi via `POST {URL}/api/v1/note/upsert` avec l'en-tête `Authorization: Bearer <clé>` et le corps `{ content, type: 0 }`.
-- Permission `host_permissions: <all_urls>` nécessaire pour joindre un serveur Blinko dont l'adresse est inconnue à l'avance.
+- **Permissions minimales** : `activeTab` + `scripting` (accès ponctuel au site au moment de l'action), et une autorisation **optionnelle** limitée à votre domaine Blinko (`optional_host_permissions`), demandée dans les options via « Autoriser l'accès ».
 
 ## Structure
 
 | Fichier | Rôle |
 | --- | --- |
-| `manifest.json` | Manifest Firefox (MV3), id gecko `blinko-selfhost@domotiqa`. |
+| `manifest.json` | Manifest Firefox (MV3), id gecko `{d1479cf8-bb1a-4a13-8020-95aed752b9c7}`. |
 | `background.js` | Menu contextuel, envoi, notifications. |
 | `blinko.js` | Normalisation URL/jeton/tags + appel `note/upsert`. |
 | `popup.html` / `popup.css` / `popup.js` | Popup : titre, contenu, tags. |
 | `options.html` / `options.css` / `options.js` | Page de configuration. |
+| `package.json` | Scripts `lint` / `build` / `sign` (web-ext). |
+| `PUBLISHING.md` | Procédure de signature et de publication. |
 | `icons/` | Icônes. |
 | `exemple/` | Ancien projet Chrome complet, gardé **en local** comme référence (non versionné). |
 
