@@ -4,7 +4,9 @@ Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko
 
 Version 0.4.0 — sélection de texte → édition → Blinko.
 
-> L'ancien projet « Chrome » complet (résumé IA, popup, floating ball, Jina Reader…) est conservé tel quel dans le dossier [`exemple/`](exemple/) et servira de base pour la suite.
+> 🙏 **Inspiré par** l'extension Chrome [**Blinko-Extention**](https://github.com/BryceWG/Blinko-Extention) de [BryceWG](https://github.com/BryceWG). Ce projet Firefox est une **réimplémentation indépendante**, réalisée à partir de zéro.
+>
+> L'ancien projet « Chrome » complet (résumé IA, popup, floating ball, Jina Reader…) est conservé **en local** dans le dossier `exemple/` (non versionné) et servira de base pour la suite.
 
 ## Fonctionnalités
 
@@ -66,10 +68,17 @@ Les réglages sont enregistrés automatiquement à la saisie.
 | `popup.html` / `popup.css` / `popup.js` | Popup : titre, contenu, tags. |
 | `options.html` / `options.css` / `options.js` | Page de configuration. |
 | `icons/` | Icônes. |
-| `exemple/` | Ancien projet Chrome complet (référence). |
+| `exemple/` | Ancien projet Chrome complet, gardé **en local** comme référence (non versionné). |
 
 ## Suite envisagée
 
 - Popup : note rapide + résumé IA.
 - Floating ball et extraction de contenu (Jina Reader).
 - Sauvegarde d'images, import/export des réglages.
+
+## 🙏 Crédits & inspiration
+
+- **[Blinko-Extention](https://github.com/BryceWG/Blinko-Extention)** par [BryceWG](https://github.com/BryceWG) — extension Chrome d'origine qui a inspiré ce projet : envoi de la sélection vers Blinko, gestion des tags, extraction/résumé IA, floating ball… L'idée et l'UX de base lui reviennent.
+- **[Blinko](https://github.com/blinko-space/blinko)** — l'application de prise de notes auto-hébergée.
+
+> ⚠️ **Note licence** : le projet d'origine n'indique pas de licence. Ce dépôt est un **travail indépendant** et n'est **ni affilié à BryceWG, ni à Blinko**. Le dossier `exemple/` ne sert que de référence locale.
