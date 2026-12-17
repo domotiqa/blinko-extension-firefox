@@ -2,11 +2,22 @@
 
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
 
-Version 0.5.0 — sélection de texte → édition → Blinko.
+Version 0.5.1 — sélection de texte → édition → Blinko.
 
 > 🙏 **Inspiré par** l'extension Chrome [**Blinko-Extention**](https://github.com/BryceWG/Blinko-Extention) de [BryceWG](https://github.com/BryceWG). Ce projet Firefox est une **réimplémentation indépendante**, réalisée à partir de zéro.
 >
 > L'ancien projet « Chrome » complet (résumé IA, popup, floating ball, Jina Reader…) est conservé **en local** dans le dossier `exemple/` (non versionné) et servira de base pour la suite.
+
+## ⬇️ Télécharger & installer (utilisateurs)
+
+1. Télécharger le dernier **`.xpi` signé** :
+   **[blinko-selfhost-firefox-0.5.1-signed.xpi](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-0.5.1-signed.xpi)**
+   — ou voir le dossier [`release/`](release/) du dépôt.
+2. Dans Firefox : `about:addons` → ⚙️ → **Installer depuis un fichier…** → sélectionner le `.xpi`.
+3. Accepter la demande de permissions, puis configurer l'extension (voir plus bas).
+
+> ✅ Le `.xpi` est **signé par Mozilla** (canal *unlisted*) : il s'installe **de façon permanente** (il ne disparaît pas au redémarrage).
+> ⚠️ Nécessite **Firefox 142+**. **Pas de mise à jour automatique** : pour une nouvelle version, retélécharger le nouveau `.xpi` depuis [`release/`](release/).
 
 ## Fonctionnalités
 
@@ -16,7 +27,7 @@ Version 0.5.0 — sélection de texte → édition → Blinko.
 - ⚙️ Page d'options : URL Blinko, clé d'authentification, tag par défaut, tags rapides, lien source.
 - 🔌 Test de connexion depuis les options.
 
-## Installation (Firefox)
+## Installation (mode développeur)
 
 > Nécessite **Firefox 142** ou plus récent.
 
@@ -72,6 +83,7 @@ Les réglages sont enregistrés automatiquement à la saisie.
 | `options.html` / `options.css` / `options.js` | Page de configuration. |
 | `package.json` | Scripts `lint` / `build` / `sign` (web-ext). |
 | `PUBLISHING.md` | Procédure de signature et de publication. |
+| `release/` | `.xpi` **signés** à télécharger (canal unlisted). |
 | `icons/` | Icônes. |
 | `exemple/` | Ancien projet Chrome complet, gardé **en local** comme référence (non versionné). |
 
