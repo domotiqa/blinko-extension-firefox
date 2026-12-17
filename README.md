@@ -1,0 +1,76 @@
+# Blinko Self-Host — extension Firefox
+
+Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
+
+Version 0.1.0 — MVP : **sélection de texte → Blinko**.
+
+> L'ancien projet « Chrome » complet (résumé IA, popup, floating ball, Jina Reader…) est conservé tel quel dans le dossier [`exemple/`](exemple/) et servira de base pour la suite.
+
+## Fonctionnalités
+
+- 🖱️ Clic droit sur un texte sélectionné → **Envoyer à Blinko** (rapide, sans titre).
+- 🪟 Popup (clic sur l'icône) : titre prérempli avec le titre de la page, contenu prérempli avec la sélection, tags modifiables via des puces cliquables.
+- 🔔 Notification de réussite ou d'échec (clic droit).
+- ⚙️ Page d'options : URL Blinko, clé d'authentification, tag par défaut, tags rapides, lien source.
+- 🔌 Test de connexion depuis les options.
+
+## Installation (Firefox)
+
+1. Ouvrir `about:debugging#/runtime/this-firefox`.
+2. Cliquer sur **Charger un module temporaire…**.
+3. Sélectionner le fichier `manifest.json` de ce dossier.
+
+> Le module est temporaire : il disparaît au redémarrage de Firefox. Pour un usage permanent, il faudra le signer (AMO / auto-distribution).
+
+## Configuration
+
+1. Ouvrir les options : cliquer sur l'icône **Blinko** puis sur le **⚙️** en haut du popup (ou `about:addons` → Blinko → Préférences).
+2. Renseigner :
+   - **URL Blinko** : adresse de votre serveur (ex. `https://blinko.mondomaine.fr`). Le suffixe `/api/v1` est ajouté automatiquement.
+   - **Clé d'authentification** : clé API Blinko.
+   - **Tag par défaut** : utilisé par le clic droit et prérempli dans le popup.
+   - **Tags rapides** : liste (séparée par des virgules) affichée en puces cliquables dans le popup.
+   - **Ajouter le lien de la page source** : oui/non.
+3. Cliquer sur **Tester la connexion** pour vérifier.
+
+Les réglages sont enregistrés automatiquement à la saisie.
+
+## Utilisation
+
+### Popup (recommandé)
+
+1. Cliquer sur l'icône **Blinko**.
+2. Le **titre** est prérempli avec le titre de la page, le **contenu** avec la sélection courante.
+3. Modifier le titre/contenu, ajuster les **tags** (champ libre + puces cliquables).
+4. Cliquer sur **Envoyer à Blinko**.
+
+### Clic droit (rapide)
+
+1. Sélectionner du texte sur une page.
+2. **Clic droit → Envoyer à Blinko**.
+3. Envoyé sans titre (texte brut + lien + tag par défaut), avec une notification de confirmation.
+
+## Détails techniques
+
+- Manifest V3, `background.scripts` (event page) chargé en **module ES** (`"type": "module"`).
+- API `browser.*` (promesses natives Firefox).
+- Envoi via `POST {URL}/api/v1/note/upsert` avec l'en-tête `Authorization: Bearer <clé>` et le corps `{ content, type: 0 }`.
+- Permission `host_permissions: <all_urls>` nécessaire pour joindre un serveur Blinko dont l'adresse est inconnue à l'avance.
+
+## Structure
+
+| Fichier | Rôle |
+| --- | --- |
+| `manifest.json` | Manifest Firefox (MV3), id gecko `blinko-selfhost@domotiqa`. |
+| `background.js` | Menu contextuel, envoi, notifications. |
+| `blinko.js` | Normalisation URL/jeton/tags + appel `note/upsert`. |
+| `popup.html` / `popup.css` / `popup.js` | Popup : titre, contenu, tags. |
+| `options.html` / `options.css` / `options.js` | Page de configuration. |
+| `icons/` | Icônes. |
+| `exemple/` | Ancien projet Chrome complet (référence). |
+
+## Suite envisagée
+
+- Popup : note rapide + résumé IA.
+- Floating ball et extraction de contenu (Jina Reader).
+- Sauvegarde d'images, import/export des réglages.

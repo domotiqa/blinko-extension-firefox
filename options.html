@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinko — Options</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <main class="card">
+        <h1>Blinko Self-Host</h1>
+        <p class="subtitle">Envoyer le texte sélectionné vers votre instance Blinko.</p>
+
+        <div id="status"></div>
+
+        <div class="field">
+            <label for="blinkoUrl">URL Blinko</label>
+            <input type="text" id="blinkoUrl" placeholder="https://blinko.mondomaine.fr">
+            <small>Adresse de votre serveur. <code>/api/v1</code> est ajouté automatiquement si besoin.</small>
+        </div>
+
+        <div class="field">
+            <label for="authKey">Clé d'authentification</label>
+            <input type="password" id="authKey" placeholder="votre-clé-blinko">
+        </div>
+
+        <div class="field">
+            <label for="tag">Tag par défaut</label>
+            <input type="text" id="tag" placeholder="#web/selection">
+            <small>Utilisé par le clic droit et prérempli dans le popup. Laissez vide pour aucun tag.</small>
+        </div>
+
+        <div class="field">
+            <label for="quickTags">Tags rapides</label>
+            <input type="text" id="quickTags" placeholder="#web/selection, #à-lire, #important">
+            <small>Séparés par des virgules. Affichés comme puces cliquables dans le popup.</small>
+        </div>
+
+        <div class="field checkbox">
+            <label>
+                <input type="checkbox" id="includeUrl">
+                Ajouter le lien de la page source
+            </label>
+        </div>
+
+        <div class="actions">
+            <button id="testConnection" type="button">Tester la connexion</button>
+        </div>
+    </main>
+
+    <script type="module" src="options.js"></script>
+</body>
+</html>

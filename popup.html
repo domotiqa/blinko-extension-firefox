@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Blinko</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header class="head">
+        <span class="brand">Blinko</span>
+        <button id="openOptions" class="icon-btn" type="button" title="Options">⚙️</button>
+    </header>
+
+    <div id="status"></div>
+
+    <label for="title">Titre</label>
+    <input type="text" id="title" placeholder="Titre de la note">
+
+    <label for="content">Contenu</label>
+    <textarea id="content" placeholder="Texte à envoyer…"></textarea>
+
+    <label for="tags">Tags</label>
+    <input type="text" id="tags" placeholder="#web/selection">
+    <div id="quickTags" class="chips"></div>
+
+    <label class="check">
+        <input type="checkbox" id="includeUrl">
+        Ajouter le lien de la page
+    </label>
+
+    <button id="send" class="primary" type="button">Envoyer à Blinko</button>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

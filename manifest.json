@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Blinko Self-Host",
+  "version": "0.2.0",
+  "description": "Envoyer le texte sélectionné (ou une note) vers votre instance Blinko auto-hébergée.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "blinko-selfhost@domotiqa",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "notifications",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Blinko",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,147 @@
+:root {
+    --bg: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --border: #d9dde3;
+    --accent: #1f6feb;
+    --ok: #1a7f37;
+    --error: #c0392b;
+    --chip: #eef1f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 340px;
+    margin: 0;
+    padding: 14px;
+    color: var(--text);
+    background: var(--bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.icon-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.icon-btn:hover {
+    background: var(--chip);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 10px 0 4px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    background: var(--chip);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+button.primary {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.primary:hover {
+    filter: brightness(1.05);
+}
+
+button.primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#status {
+    min-height: 16px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#status.ok {
+    color: var(--ok);
+}
+
+#status.error {
+    color: var(--error);
+}
