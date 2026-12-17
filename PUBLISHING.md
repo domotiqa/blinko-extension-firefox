@@ -105,20 +105,23 @@ Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-sig
 Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-<version>-signed.xpi
 ```
 
-Puis `git add release && git commit && git push`.
-
-- `blinko-selfhost-firefox-signed.xpi` = **dernière version** (écrasée à chaque release) → c'est le lien stable du README.
+- `blinko-selfhost-firefox-signed.xpi` = **dernière version** (écrasée à chaque release).
 - `blinko-selfhost-firefox-<version>-signed.xpi` = version figée (archive).
 
-Lien stable : `https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-signed.xpi`
+Puis committer et **pousser le tag de version** :
 
-### (Optionnel) Créer une *Release* GitHub (page plus « pro »)
+```powershell
+git add release ; git commit -m "release <version>"
+git push
+git tag -f v<version>          # (force si le tag existe deja)
+git push origin v<version>
+```
 
-Sans `gh`, via l'interface web : https://github.com/domotiqa/blinko-extension-firefox/releases
+À chaque push d'un tag `v*`, le workflow **`.github/workflows/release.yml`** crée **automatiquement** une **Release GitHub** et y joint les `.xpi` présents dans `release/` (aucune clé nécessaire : il utilise le jeton interne GitHub Actions).
 
-1. **Draft a new release** → choisir le tag (`v<version>`).
-2. Titre + notes, puis glisser le `.xpi` dans **Attach binaries**.
-3. **Publish release**.
+Lien de téléchargement **stable** (utilisé par le README) :
+```
+https://github.com/domotiqa/blinko-extension-firefox/releases/latest/download/blinko-selfhost-firefox-signed.xpi
+```
 
-Lien alors disponible : `https://github.com/domotiqa/blinko-extension-firefox/releases/latest/download/blinko-selfhost-firefox-signed.xpi`
-(il suffit de remplacer le lien du README par celui-ci une fois la 1ʳᵉ release créée).
+Page des versions : https://github.com/domotiqa/blinko-extension-firefox/releases

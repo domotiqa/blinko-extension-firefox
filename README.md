@@ -1,5 +1,8 @@
 # Blinko Self-Host — extension Firefox
 
+[![Release](https://img.shields.io/github/v/release/domotiqa/blinko-extension-firefox?display_name=tag)](https://github.com/domotiqa/blinko-extension-firefox/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
 
 Version 0.5.1 — sélection de texte → édition → Blinko.
@@ -11,13 +14,13 @@ Version 0.5.1 — sélection de texte → édition → Blinko.
 ## ⬇️ Télécharger & installer (utilisateurs)
 
 1. Télécharger le dernier **`.xpi` signé** — lien **toujours à jour** :
-   **[blinko-selfhost-firefox-signed.xpi](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-signed.xpi)**
-   Versions figées : dossier [`release/`](release/) (ex. [`0.5.1`](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-0.5.1-signed.xpi)).
+   **[⬇️ blinko-selfhost-firefox-signed.xpi](https://github.com/domotiqa/blinko-extension-firefox/releases/latest/download/blinko-selfhost-firefox-signed.xpi)**
+   — page des versions : **[Releases](https://github.com/domotiqa/blinko-extension-firefox/releases)** · versions figées dans [`release/`](release/).
 2. Dans Firefox : `about:addons` → ⚙️ → **Installer depuis un fichier…** → sélectionner le `.xpi`.
 3. Accepter la demande de permissions, puis configurer l'extension (voir plus bas).
 
 > ✅ Le `.xpi` est **signé par Mozilla** (canal *unlisted*) : il s'installe **de façon permanente** (il ne disparaît pas au redémarrage).
-> ⚠️ Nécessite **Firefox 142+**. **Pas de mise à jour automatique** : pour une nouvelle version, retélécharger le nouveau `.xpi` depuis [`release/`](release/).
+> ⚠️ Nécessite **Firefox 142+**. **Pas de mise à jour automatique** : pour une nouvelle version, retélécharger le nouveau `.xpi` depuis la page [Releases](https://github.com/domotiqa/blinko-extension-firefox/releases).
 
 ## Fonctionnalités
 

@@ -6,9 +6,9 @@
   "license": "MIT",
   "author": "domotiqa",
   "scripts": {
-    "lint": "web-ext lint --source-dir . --ignore-files exemple build web-ext-artifacts",
-    "build": "web-ext build --source-dir . --artifacts-dir web-ext-artifacts --overwrite-dest --ignore-files exemple build",
-    "sign": "web-ext sign --source-dir . --artifacts-dir web-ext-artifacts --channel unlisted --ignore-files exemple build"
+    "lint": "web-ext lint --source-dir . --ignore-files exemple build web-ext-artifacts release .github",
+    "build": "web-ext build --source-dir . --artifacts-dir web-ext-artifacts --overwrite-dest --ignore-files exemple build release .github",
+    "sign": "web-ext sign --source-dir . --artifacts-dir web-ext-artifacts --channel unlisted --ignore-files exemple build release .github"
   },
   "devDependencies": {
     "web-ext": "^8.0.0"
