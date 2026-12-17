@@ -1,6 +1,7 @@
 # Blinko Self-Host — extension Firefox
 
 [![Release](https://img.shields.io/github/v/release/domotiqa/blinko-extension-firefox?display_name=tag)](https://github.com/domotiqa/blinko-extension-firefox/releases)
+[![Download](https://img.shields.io/badge/Download-.xpi%20signed-success?logo=firefoxbrowser&logoColor=white)](https://github.com/domotiqa/blinko-extension-firefox/releases/latest/download/blinko-selfhost-firefox-signed.xpi)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
@@ -21,6 +22,8 @@ Version 0.5.1 — sélection de texte → édition → Blinko.
 
 > ✅ Le `.xpi` est **signé par Mozilla** (canal *unlisted*) : il s'installe **de façon permanente** (il ne disparaît pas au redémarrage).
 > ⚠️ Nécessite **Firefox 142+**. **Pas de mise à jour automatique** : pour une nouvelle version, retélécharger le nouveau `.xpi` depuis la page [Releases](https://github.com/domotiqa/blinko-extension-firefox/releases).
+
+📜 Historique des versions : [`CHANGELOG.md`](CHANGELOG.md) · [toutes les Releases](https://github.com/domotiqa/blinko-extension-firefox/releases)
 
 ## Fonctionnalités
 
@@ -86,6 +89,7 @@ Les réglages sont enregistrés automatiquement à la saisie.
 | `options.html` / `options.css` / `options.js` | Page de configuration. |
 | `package.json` | Scripts `lint` / `build` / `sign` (web-ext). |
 | `PUBLISHING.md` | Procédure de signature et de publication. |
+| `CHANGELOG.md` | Historique des versions. |
 | `release/` | `.xpi` **signés** à télécharger (canal unlisted). |
 | `icons/` | Icônes. |
 | `exemple/` | Ancien projet Chrome complet, gardé **en local** comme référence (non versionné). |

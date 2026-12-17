@@ -6,6 +6,7 @@ package.json
 package-lock.json
 PUBLISHING.md
 README.md
+CHANGELOG.md
 .gitignore
 .gitattributes
 .web-extignore
