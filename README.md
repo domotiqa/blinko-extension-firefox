@@ -10,9 +10,9 @@ Version 0.5.1 — sélection de texte → édition → Blinko.
 
 ## ⬇️ Télécharger & installer (utilisateurs)
 
-1. Télécharger le dernier **`.xpi` signé** :
-   **[blinko-selfhost-firefox-0.5.1-signed.xpi](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-0.5.1-signed.xpi)**
-   — ou voir le dossier [`release/`](release/) du dépôt.
+1. Télécharger le dernier **`.xpi` signé** — lien **toujours à jour** :
+   **[blinko-selfhost-firefox-signed.xpi](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-signed.xpi)**
+   Versions figées : dossier [`release/`](release/) (ex. [`0.5.1`](https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-0.5.1-signed.xpi)).
 2. Dans Firefox : `about:addons` → ⚙️ → **Installer depuis un fichier…** → sélectionner le `.xpi`.
 3. Accepter la demande de permissions, puis configurer l'extension (voir plus bas).
 

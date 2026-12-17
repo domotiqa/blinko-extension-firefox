@@ -95,3 +95,30 @@ WEB_EXT_API_KEY="user:12345678:123" WEB_EXT_API_SECRET="votre-secret" npm run si
 - **Permissions** : l'extension demande `activeTab` et `scripting` (accès ponctuel au site au moment de l'action) + l'autorisation **optionnelle** de votre domaine Blinko (via `optional_host_permissions`). Pas d'accès à tous les sites → revue AMO facilitée.
 - **Code source** : ici, tout est en JS lisible (pas de minification/transpilation) → pas de dépôt de sources séparé en général.
 - **Sans signature** (dev uniquement) : Firefox **Developer Edition / Nightly** → `about:config` → `xpinstall.signatures.required = false`. Ignoré sur Firefox stable.
+
+## 6. Publier le `.xpi` sur GitHub (lien de téléchargement)
+
+Après `npm run sign`, copier le `.xpi` signé dans le dossier versionné `release/` :
+
+```powershell
+Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-signed.xpi -Force
+Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-<version>-signed.xpi
+```
+
+Puis `git add release && git commit && git push`.
+
+- `blinko-selfhost-firefox-signed.xpi` = **dernière version** (écrasée à chaque release) → c'est le lien stable du README.
+- `blinko-selfhost-firefox-<version>-signed.xpi` = version figée (archive).
+
+Lien stable : `https://github.com/domotiqa/blinko-extension-firefox/raw/main/release/blinko-selfhost-firefox-signed.xpi`
+
+### (Optionnel) Créer une *Release* GitHub (page plus « pro »)
+
+Sans `gh`, via l'interface web : https://github.com/domotiqa/blinko-extension-firefox/releases
+
+1. **Draft a new release** → choisir le tag (`v<version>`).
+2. Titre + notes, puis glisser le `.xpi` dans **Attach binaries**.
+3. **Publish release**.
+
+Lien alors disponible : `https://github.com/domotiqa/blinko-extension-firefox/releases/latest/download/blinko-selfhost-firefox-signed.xpi`
+(il suffit de remplacer le lien du README par celui-ci une fois la 1ʳᵉ release créée).
