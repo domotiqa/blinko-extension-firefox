@@ -2,6 +2,7 @@ import { sendSelection } from './blinko.js';
 
 const MENU_EDIT = 'send-to-blinko-edit';
 const MENU_QUICK = 'send-to-blinko-quick';
+const MENU_OPTIONS = 'blinko-options';
 const ICON = 'icons/icon128.png';
 
 // Affiche une notification système.
@@ -32,6 +33,11 @@ async function setupMenu() {
             title: 'Envoi rapide à Blinko',
             contexts: ['selection']
         });
+        browser.contextMenus.create({
+            id: MENU_OPTIONS,
+            title: 'Options Blinko…',
+            contexts: ['action']
+        });
     } catch (error) {
         console.error('Création du menu impossible :', error);
     }
@@ -61,6 +67,11 @@ browser.runtime.onInstalled.addListener(setupMenu);
 
 // Clic sur le menu contextuel.
 browser.contextMenus.onClicked.addListener(async (info, tab) => {
+    if (info.menuItemId === MENU_OPTIONS) {
+        browser.runtime.openOptionsPage();
+        return;
+    }
+
     if (info.menuItemId !== MENU_EDIT && info.menuItemId !== MENU_QUICK) {
         return;
     }

@@ -3,6 +3,7 @@ exemple/
 node_modules/
 build/
 web-ext-artifacts/
+.amo-upload-uuid
 
 # Secrets / config locale (ne jamais committer)
 .env

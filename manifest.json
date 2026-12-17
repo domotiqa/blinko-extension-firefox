@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Blinko Self-Host",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Envoyer le texte sélectionné (ou une note) vers votre instance Blinko auto-hébergée.",
   "browser_specific_settings": {
     "gecko": {

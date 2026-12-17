@@ -9,5 +9,6 @@ README.md
 .gitignore
 .gitattributes
 .web-extignore
+.amo-upload-uuid
 .env
 .env.example
