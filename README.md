@@ -6,7 +6,7 @@
 
 Extension Firefox minimaliste pour envoyer du contenu vers une instance **Blinko auto-hébergée**.
 
-Version 0.5.1 — sélection de texte → édition → Blinko.
+Version 0.6.0 — sélection de texte **et d'images** → édition → Blinko.
 
 > 🙏 **Inspiré par** l'extension Chrome [**Blinko-Extention**](https://github.com/BryceWG/Blinko-Extention) de [BryceWG](https://github.com/BryceWG). Ce projet Firefox est une **réimplémentation indépendante**, réalisée à partir de zéro.
 >
@@ -29,6 +29,7 @@ Version 0.5.1 — sélection de texte → édition → Blinko.
 
 - 🖱️ Clic droit sur une sélection → **Envoyer à Blinko…** (ouvre un éditeur) ou **Envoi rapide**.
 - 🪟 Éditeur (fenêtre ou popup de l'icône) : titre prérempli avec le titre de la page, contenu prérempli avec la sélection, tags modifiables via des puces cliquables.
+- 🖼️ Les **images de la sélection** sont ajoutées **automatiquement** au corps de la note (upload vers Blinko, repli sur l'URL d'origine si l'upload échoue) — sans réglage.
 - 🔔 Notification de réussite ou d'échec (envoi rapide).
 - ⚙️ Page d'options : URL Blinko, clé d'authentification, tag par défaut, tags rapides, lien source.
 - 🔌 Test de connexion depuis les options.
@@ -52,8 +53,7 @@ Version 0.5.1 — sélection de texte → édition → Blinko.
    - **Tag par défaut** : utilisé par le clic droit et prérempli dans le popup.
    - **Tags rapides** : liste (séparée par des virgules) affichée en puces cliquables dans le popup.
    - **Ajouter le lien de la page source** : oui/non.
-3. Cliquer sur **Autoriser l'accès** (permission accordée uniquement pour votre domaine Blinko).
-4. Cliquer sur **Tester la connexion** pour vérifier.
+3. Cliquer sur **Tester la connexion** pour vérifier.
 
 Les réglages sont enregistrés automatiquement à la saisie.
 
@@ -76,7 +76,8 @@ Les réglages sont enregistrés automatiquement à la saisie.
 - Manifest V3, `background.scripts` (event page) chargé en **module ES** (`"type": "module"`).
 - API `browser.*` (promesses natives Firefox).
 - Envoi via `POST {URL}/api/v1/note/upsert` avec l'en-tête `Authorization: Bearer <clé>` et le corps `{ content, type: 0 }`.
-- **Permissions minimales** : `activeTab` + `scripting` (accès ponctuel au site au moment de l'action), et une autorisation **optionnelle** limitée à votre domaine Blinko (`optional_host_permissions`), demandée dans les options via « Autoriser l'accès ».
+- **Images** : les images traversées par la sélection sont uploadées vers Blinko (`POST /api/file/upload`) puis insérées en Markdown dans le corps (`![nom]({url Blinko})`) ; en cas d'échec, repli sur l'URL d'origine.
+- Permissions : `contextMenus`, `storage`, `notifications`, `scripting`, et `host_permissions: <all_urls>` (lecture de la sélection + upload des images depuis n'importe quel site).
 
 ## Structure
 
@@ -105,4 +106,3 @@ Les réglages sont enregistrés automatiquement à la saisie.
 - **[Blinko-Extention](https://github.com/BryceWG/Blinko-Extention)** par [BryceWG](https://github.com/BryceWG) — extension Chrome d'origine qui a inspiré ce projet : envoi de la sélection vers Blinko, gestion des tags, extraction/résumé IA, floating ball… L'idée et l'UX de base lui reviennent.
 - **[Blinko](https://github.com/blinko-space/blinko)** — l'application de prise de notes auto-hébergée.
 
-> ⚠️ **Note licence** : le projet d'origine n'indique pas de licence. Ce dépôt est un **travail indépendant** et n'est **ni affilié à BryceWG, ni à Blinko**. Le dossier `exemple/` ne sert que de référence locale.

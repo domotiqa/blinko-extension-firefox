@@ -7,7 +7,6 @@
     --accent: #1f6feb;
     --ok: #1a7f37;
     --error: #c0392b;
-    --warn: #b8860b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -164,34 +163,4 @@ button:hover {
 
 #status.error {
     color: var(--error);
-}
-
-.perm-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#permissionStatus {
-    flex: 1;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-#permissionStatus.ok {
-    color: var(--ok);
-}
-
-#permissionStatus.warn {
-    color: var(--warn);
-}
-
-button.secondary {
-    background: transparent;
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-button.secondary:hover {
-    background: rgba(31, 111, 235, 0.08);
 }

@@ -3,6 +3,15 @@
 Toutes les versions notables de **Blinko Self-Host** (extension Firefox).
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.6.0]
+
+### Ajouté
+- **Images de la sélection** incluses **automatiquement** dans le corps de la note : upload vers Blinko (`POST /api/file/upload`) puis insertion Markdown `![nom]({url Blinko})` ; **repli** sur l'URL d'origine si l'upload échoue.
+- Capture de la sélection enrichie (texte **+** images : contenues ou traversées par le range), depuis l'icône **et** le clic droit.
+
+### Modifié
+- Retour à `host_permissions: ["<all_urls>"]` pour éviter toute demande de permission à l'usage (suppression de `optional_host_permissions` et du bloc « Autoriser l'accès » dans les options).
+
 ## [0.5.1]
 
 ### Ajouté

@@ -23,26 +23,12 @@ export function normalizeBlinkoApiBaseUrl(inputUrl) {
     return `${trimmed}/api/v1`;
 }
 
-// Transforme une URL de serveur en motif d'hôte ("https://exemple.com/*").
-export function getOriginPattern(inputUrl) {
-    try {
-        return new URL((inputUrl || '').trim()).origin + '/*';
-    } catch (_) {
-        return '';
-    }
-}
-
-// Indique si l'extension est autorisée à joindre ce serveur.
-export async function hasHostPermission(inputUrl) {
-    const pattern = getOriginPattern(inputUrl);
-    if (!pattern) {
-        return false;
-    }
-    try {
-        return await browser.permissions.contains({ origins: [pattern] });
-    } catch (_) {
-        return false;
-    }
+// Domaine "propre" : sans "/api/v1" et sans slash final.
+export function getCleanDomainUrl(inputUrl) {
+    const trimmed = (inputUrl || '').trim();
+    const idx = trimmed.indexOf('/api/v1');
+    const domain = idx !== -1 ? trimmed.substring(0, idx) : trimmed;
+    return domain.replace(/\/+$/, '');
 }
 
 // Récupère les réglages enregistrés.
@@ -51,9 +37,115 @@ export async function getSettings() {
     return settings || {};
 }
 
+// Normalise une liste de tags : "a, #b  c" -> "#a #b #c".
+export function normalizeTags(input) {
+    const list = String(input || '')
+        .split(/[\s,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((t) => (t.startsWith('#') ? t : `#${t}`));
+    return [...new Set(list)].join(' ');
+}
+
+// Devine un nom de fichier pour une image (nom d'URL + extension déduite du type MIME).
+function guessFileName(src, mimeType) {
+    let base = 'image';
+    try {
+        const url = new URL(src, 'https://placeholder.invalid/');
+        const last = decodeURIComponent((url.pathname.split('/').pop() || '').trim());
+        if (last) {
+            base = last;
+        }
+    } catch (_) {
+        // src non-URL (data: etc.) : on garde "image"
+    }
+
+    base = base.replace(/[^\w.\-]+/g, '_') || 'image';
+
+    if (!/\.[a-z0-9]{2,5}$/i.test(base)) {
+        let ext = (mimeType || '').split('/')[1] || 'png';
+        ext = ext.split(';')[0];
+        if (ext === 'jpeg') {
+            ext = 'jpg';
+        }
+        if (!/^[a-z0-9]+$/i.test(ext)) {
+            ext = 'png';
+        }
+        base += '.' + ext;
+    }
+
+    return base;
+}
+
+// Télécharge une image (URL) et la renvoie sous forme de File.
+async function fetchImageAsFile(src) {
+    const response = await fetch(src);
+    if (!response.ok) {
+        throw new Error(`Téléchargement image : HTTP ${response.status}`);
+    }
+    const blob = await response.blob();
+    const name = guessFileName(src, blob.type);
+    return new File([blob], name, { type: blob.type || 'application/octet-stream' });
+}
+
+// Upload d'un fichier vers Blinko (POST /api/file/upload).
+export async function uploadFile(file, settings) {
+    const domain = getCleanDomainUrl(settings.blinkoUrl);
+    const uploadUrl = `${domain}/api/file/upload`;
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+            'Authorization': normalizeAuthToken(settings.authKey)
+        },
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error(`Upload HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (data.status !== 200 || !data.filePath) {
+        throw new Error('Réponse d’upload inattendue');
+    }
+
+    return {
+        name: data.fileName,
+        path: data.filePath,
+        size: data.size,
+        type: data.type
+    };
+}
+
+// Construit le Markdown d'une image : upload vers Blinko si possible,
+// sinon repli sur l'URL d'origine.
+async function imageToMarkdown(image, settings) {
+    const src = image && image.src;
+    if (!src) {
+        return '';
+    }
+
+    const alt = (image.alt || '').replace(/[\[\]]/g, '').trim();
+
+    try {
+        const file = await fetchImageAsFile(src);
+        const uploaded = await uploadFile(file, settings);
+        const domain = getCleanDomainUrl(settings.blinkoUrl);
+        const path = uploaded.path.startsWith('/') ? uploaded.path : '/' + uploaded.path;
+        return `![${alt || uploaded.name || 'image'}](${domain}${path})`;
+    } catch (error) {
+        console.warn('Upload image impossible, repli sur l’URL d’origine :', error);
+        return `![${alt || 'image'}](${src})`;
+    }
+}
+
 // Assemble le contenu final d'une note Blinko.
 // Retourne { content } ou { error }.
-export function buildNoteContent({ title = '', content = '', url = '', pageTitle = '', tags = '', includeUrl } = {}, settings = {}) {
+export function buildNoteContent({ title = '', content = '', images = [], url = '', pageTitle = '', tags = '', includeUrl } = {}, settings = {}) {
     const blocks = [];
 
     const cleanTitle = (title || '').trim();
@@ -66,32 +158,17 @@ export function buildNoteContent({ title = '', content = '', url = '', pageTitle
         blocks.push(cleanContent);
     }
 
-    const withUrl = includeUrl === undefined ? settings.includeUrl !== false : includeUrl;
-    if (withUrl && url) {
-        blocks.push(`Source : [${pageTitle || url}](${url})`);
-    }
-
     const cleanTags = normalizeTags(tags);
-    if (cleanTags) {
-        blocks.push(cleanTags);
-    }
+    const withUrl = includeUrl === undefined ? settings.includeUrl !== false : includeUrl;
 
-    const finalContent = blocks.join('\n\n').trim();
-    if (!finalContent) {
-        return { error: 'Rien à envoyer.' };
-    }
-    return { content: finalContent };
-}
-
-// Normalise une liste de tags : "a, #b  c" -> "#a #b #c".
-export function normalizeTags(input) {
-    const list = String(input || '')
-        .split(/[\s,]+/)
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .map((t) => (t.startsWith('#') ? t : `#${t}`));
-    // dédoublonne
-    return [...new Set(list)].join(' ');
+    return {
+        blocks,
+        images: Array.isArray(images) ? images : [],
+        tags: cleanTags,
+        withUrl,
+        url,
+        pageTitle
+    };
 }
 
 // Envoie une note vers Blinko (POST /api/v1/note/upsert).
@@ -102,16 +179,33 @@ export async function sendNote(note = {}) {
         return { ok: false, error: 'Blinko non configuré : ouvrez les options de l’extension.' };
     }
 
-    const built = buildNoteContent(note, settings);
-    if (built.error) {
-        return { ok: false, error: built.error };
+    const parts = buildNoteContent(note, settings);
+    const blocks = parts.blocks;
+
+    // Images dans le corps (upload Blinko, sinon lien d'origine).
+    if (parts.images.length) {
+        const markdowns = [];
+        for (const image of parts.images) {
+            const md = await imageToMarkdown(image, settings);
+            if (md) {
+                markdowns.push(md);
+            }
+        }
+        if (markdowns.length) {
+            blocks.push(markdowns.join('\n\n'));
+        }
     }
 
-    if (!(await hasHostPermission(settings.blinkoUrl))) {
-        return {
-            ok: false,
-            error: 'Accès au serveur non autorisé : ouvrez les options et cliquez sur « Autoriser l’accès au serveur ».'
-        };
+    if (parts.withUrl && parts.url) {
+        blocks.push(`Source : [${parts.pageTitle || parts.url}](${parts.url})`);
+    }
+    if (parts.tags) {
+        blocks.push(parts.tags);
+    }
+
+    const finalContent = blocks.join('\n\n').trim();
+    if (!finalContent) {
+        return { ok: false, error: 'Rien à envoyer.' };
     }
 
     const base = normalizeBlinkoApiBaseUrl(settings.blinkoUrl);
@@ -124,7 +218,7 @@ export async function sendNote(note = {}) {
                 'Content-Type': 'application/json',
                 'Authorization': normalizeAuthToken(settings.authKey)
             },
-            body: JSON.stringify({ content: built.content, type: 0 })
+            body: JSON.stringify({ content: finalContent, type: 0 })
         });
 
         if (!response.ok) {
@@ -145,11 +239,12 @@ export async function sendNote(note = {}) {
 }
 
 // Raccourci pour le menu contextuel : sélection brute, sans titre,
-// avec le tag par défaut des réglages.
-export async function sendSelection(text, page = {}) {
+// avec le tag par défaut des réglages et les éventuelles images.
+export async function sendSelection(text, page = {}, images = []) {
     const settings = await getSettings();
     return sendNote({
         content: text,
+        images,
         url: page.url,
         pageTitle: page.title,
         tags: settings.tag || '',

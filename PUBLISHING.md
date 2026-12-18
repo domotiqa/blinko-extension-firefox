@@ -90,9 +90,9 @@ WEB_EXT_API_KEY="user:12345678:123" WEB_EXT_API_SECRET="votre-secret" npm run si
 ## 5. Points de vigilance
 
 - **Id gecko** : `{d1479cf8-bb1a-4a13-8020-95aed752b9c7}`. **Ne jamais le changer** après la 1ʳᵉ signature (il identifie l'add-on de façon permanente).
-- **Version minimale** : `strict_min_version: 142.0` (requis par `optional_host_permissions` et `data_collection_permissions`). Firefox **desktop uniquement** (pas de `gecko_android`).
+- **Version minimale** : `strict_min_version: 142.0` (requis par `data_collection_permissions`). Firefox **desktop uniquement** (pas de `gecko_android`).
 - **Version** : incrémenter à chaque nouveau paquet à signer ; AMO refuse une version déjà publiée.
-- **Permissions** : l'extension demande `activeTab` et `scripting` (accès ponctuel au site au moment de l'action) + l'autorisation **optionnelle** de votre domaine Blinko (via `optional_host_permissions`). Pas d'accès à tous les sites → revue AMO facilitée.
+- **Permissions** : `host_permissions: ["<all_urls>"]` (lecture de la sélection + upload des images depuis n'importe quel site) + `scripting`, `contextMenus`, `storage`, `notifications`. L'accès à tous les sites déclenche un avertissement à l'installation et une revue AMO plus attentive.
 - **Code source** : ici, tout est en JS lisible (pas de minification/transpilation) → pas de dépôt de sources séparé en général.
 - **Sans signature** (dev uniquement) : Firefox **Developer Edition / Nightly** → `about:config` → `xpinstall.signatures.required = false`. Ignoré sur Firefox stable.
 

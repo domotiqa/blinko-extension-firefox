@@ -2,7 +2,7 @@ import { sendNote, getSettings, normalizeTags } from './blinko.js';
 
 const $ = (id) => document.getElementById(id);
 
-let ctx = { title: '', url: '', content: '' };
+let ctx = { title: '', url: '', content: '', images: [] };
 let statusTimer = null;
 
 function setStatus(message, type = '') {
@@ -58,16 +58,60 @@ function toggleTag(tag) {
     syncChipStates();
 }
 
-async function getCurrentSelection(tabId) {
+// Fonction injectée dans la page : renvoie le texte + les images de la sélection.
+function collectSelection() {
+    const selection = window.getSelection();
+    const text = selection ? selection.toString() : '';
+    const images = [];
+    const seen = new Set();
+
+    const add = (img) => {
+        const src = (img.currentSrc || img.src || '').trim();
+        if (src && !seen.has(src)) {
+            seen.add(src);
+            images.push({ src, alt: (img.alt || '').trim() });
+        }
+    };
+
+    if (selection && selection.rangeCount > 0) {
+        for (let i = 0; i < selection.rangeCount; i++) {
+            const range = selection.getRangeAt(i);
+
+            let fragment = null;
+            try {
+                fragment = range.cloneContents();
+            } catch (_) {
+                fragment = null;
+            }
+            if (fragment && fragment.querySelectorAll) {
+                fragment.querySelectorAll('img').forEach(add);
+            }
+
+            document.querySelectorAll('img').forEach((img) => {
+                try {
+                    if (range.intersectsNode(img)) {
+                        add(img);
+                    }
+                } catch (_) {
+                    // nœud détaché : on ignore
+                }
+            });
+        }
+    }
+
+    return { text, images };
+}
+
+async function getSelectionData(tabId) {
     try {
         const results = await browser.scripting.executeScript({
             target: { tabId },
-            func: () => window.getSelection().toString()
+            func: collectSelection
         });
-        return (results && results[0] && results[0].result) || '';
+        return (results && results[0] && results[0].result) || { text: '', images: [] };
     } catch (error) {
-        // Pages restreintes (about:, addons.mozilla.org, etc.)
-        return '';
+        // Pages restreintes (about:, etc.)
+        return { text: '', images: [] };
     }
 }
 
@@ -81,7 +125,8 @@ async function resolveContext() {
         return {
             title: editorPayload.title || '',
             url: editorPayload.url || '',
-            content: editorPayload.selection || ''
+            content: editorPayload.selection || '',
+            images: editorPayload.images || []
         };
     }
 
@@ -89,10 +134,13 @@ async function resolveContext() {
     const context = {
         title: (tab && tab.title) || '',
         url: (tab && tab.url) || '',
-        content: ''
+        content: '',
+        images: []
     };
     if (tab && tab.id != null) {
-        context.content = await getCurrentSelection(tab.id);
+        const data = await getSelectionData(tab.id);
+        context.content = data.text;
+        context.images = data.images;
     }
     return context;
 }
@@ -116,18 +164,19 @@ async function send() {
     const content = $('content').value.trim();
     const tags = $('tags').value.trim();
 
-    if (!title && !content) {
+    if (!title && !content && !ctx.images.length) {
         setStatus('Rien à envoyer.', 'error');
         return;
     }
 
     $('send').disabled = true;
-    setStatus('Envoi…');
+    setStatus(ctx.images.length ? 'Envoi (images incluses)…' : 'Envoi…');
 
     const result = await sendNote({
         title,
         content,
         tags,
+        images: ctx.images,
         url: ctx.url,
         pageTitle: ctx.title,
         includeUrl: $('includeUrl').checked
