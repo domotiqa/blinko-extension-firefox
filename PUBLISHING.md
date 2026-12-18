@@ -101,12 +101,15 @@ WEB_EXT_API_KEY="user:12345678:123" WEB_EXT_API_SECRET="votre-secret" npm run si
 Après `npm run sign`, copier le `.xpi` signé dans le dossier versionné `release/` :
 
 ```powershell
+# Ne garder qu'une version dans release/ (l'historique reste dans les Releases)
+Remove-Item release/blinko-selfhost-firefox-*-signed.xpi -ErrorAction SilentlyContinue
 Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-signed.xpi -Force
 Copy-Item web-ext-artifacts/<nom-genere>.xpi release/blinko-selfhost-firefox-<version>-signed.xpi
 ```
 
-- `blinko-selfhost-firefox-signed.xpi` = **dernière version** (écrasée à chaque release).
-- `blinko-selfhost-firefox-<version>-signed.xpi` = version figée (archive).
+- `blinko-selfhost-firefox-signed.xpi` = **dernière version** (écrasée à chaque release) → aliments le lien « latest ».
+- `blinko-selfhost-firefox-<version>-signed.xpi` = cette version figée.
+- **Une seule version** dans `release/` : chaque version passée reste téléchargeable via sa propre Release GitHub.
 
 Puis committer et **pousser le tag de version** :
 
@@ -117,7 +120,7 @@ git tag -f v<version>          # (force si le tag existe deja)
 git push origin v<version>
 ```
 
-À chaque push d'un tag `v*`, le workflow **`.github/workflows/release.yml`** crée **automatiquement** une **Release GitHub** et y joint les `.xpi` présents dans `release/` (aucune clé nécessaire : il utilise le jeton interne GitHub Actions).
+À chaque push d'un tag `v*`, le workflow **`.github/workflows/release.yml`** **recrée** automatiquement la Release GitHub de ce tag (l'ancienne est supprimée puis recréée) et y joint les `.xpi` présents dans `release/` (aucune clé nécessaire : il utilise le jeton interne GitHub Actions).
 
 Lien de téléchargement **stable** (utilisé par le README) :
 ```
